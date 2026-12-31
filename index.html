@@ -48,6 +48,15 @@
       #game-over[hidden] { display: none; }
       #game-over h1 { margin: 0; font-size: 2.6rem; font-weight: 600; letter-spacing: 0.06em; }
       #game-over p { margin: 0; font-size: 1.2rem; white-space: pre; }
+      /* The nickname for the scoreboard, when the round made it there. */
+      #name-entry { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; margin-top: 0.6rem; pointer-events: auto; }
+      #name-entry[hidden] { display: none; }
+      #name-entry label { font-size: 1.1rem; color: #ffe27a; }
+      #name-entry input { box-sizing: border-box; width: 16rem; padding: 0.5rem 0.8rem; border: 2px solid #ffffff60; border-radius: 0.5rem; background: #0c0e22d0; color: #f2efe6; font: inherit; font-size: 1.2rem; text-align: center; outline: none; }
+      #name-entry input:focus { border-color: #ffe27a; }
+      #name-entry button { padding: 0.5rem 1.6rem; border: 2px solid #ffe27a; border-radius: 0.5rem; background: #ffe27a; color: #1d1838; font: inherit; font-size: 1.1rem; font-weight: 600; cursor: pointer; }
+      #name-entry button:hover { background: #fff0ae; }
+      #name-entry button:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
       #game-over .hint { color: #f2efe6aa; font-size: 1rem; }
       /* By day: the arrow at the edge of the game view pointing to the nearest flower. Plain white: it does not tell the flower's colour. */
       #flower-pointer { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
@@ -111,7 +120,7 @@
        * and the button stays in view.
        */
       #menu { position: fixed; inset: 0; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1em; padding: 1.2em 1.5em; font-size: clamp(0.8rem, min(1.3vw, 2.1vh), 1.6rem); color: #f2efe6; user-select: none; }
-      #menu[hidden], #menu[data-mode="title"] .pause-only, #menu[data-mode="pause"] .title-only { display: none; }
+      #menu[hidden], #menu[data-mode="title"] .pause-only, #menu[data-mode="pause"] .title-only, #menu[data-view="main"] .scores-only, #menu[data-view="scores"] .main-only { display: none; }
       #menu[data-mode="title"] {
         background:
           radial-gradient(1.5px 1.5px at 8% 14%, #fff, #0000), radial-gradient(1px 1px at 3% 32%, #fffc, #0000), radial-gradient(1.5px 1.5px at 27% 7%, #fffc, #0000),
@@ -149,11 +158,27 @@
       #menu th, #menu table td { padding: 0.25em 0.8em 0.25em 0; text-align: left; vertical-align: top; font-weight: 400; }
       #menu thead th { color: #d9ccff; }
       #menu tbody td { font-weight: 600; }
+      /* The scoreboard, in place of the instructions. */
+      #menu-scores { flex: 0 1 auto; min-height: 0; overflow-y: auto; box-sizing: border-box; width: 100%; max-width: 46em; padding: 0 1em; text-align: center; }
+      #menu #menu-scores h2 { font-size: 1.6em; }
+      #menu #menu-scores p { margin: 0 0 0.9em; line-height: 1.4; }
+      #menu #menu-scores-now { color: #d9ccff; }
+      #menu #menu-scores table { table-layout: fixed; margin-bottom: 1em; font-variant-numeric: tabular-nums; }
+      #menu #menu-scores table[hidden], #menu #menu-scores p[hidden] { display: none; }
+      #menu #menu-scores :is(th, td) { width: 27%; padding: 0.3em 0.8em; text-align: right; }
+      #menu #menu-scores :is(th, td):first-child { width: 9%; color: #d9ccff; }
+      #menu #menu-scores :is(th, td):nth-child(2) { width: 37%; overflow: hidden; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
+      #menu #menu-scores tbody tr { border-top: 1px solid #ffffff1f; }
+      #menu #menu-scores tbody tr:first-child td { color: #ffe27a; }
+      #menu #menu-scores .note { margin: 0; font-size: 0.9em; color: #f2efe6bb; }
       #menu footer { flex: none; display: flex; flex-direction: column; align-items: center; gap: 0.5em; }
       #menu button { border: 2px solid #ffffff30; background: #0004; color: #f2efe6; font: inherit; cursor: pointer; }
       #menu button:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
       #menu #menu-start { min-width: 9em; padding: 0.4em 2em; border-color: #ffe27a; border-radius: 0.5em; background: #ffe27a; color: #1d1838; font-size: 1.3em; font-weight: 600; }
       #menu #menu-start:hover { background: #fff0ae; }
+      .menu-buttons { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5em 0.9em; }
+      #menu #menu-show-scores { padding: 0.5em 1.4em; border-color: #ffe27a88; border-radius: 0.5em; font-size: 1.1em; color: #fff4cf; }
+      #menu #menu-show-scores:hover { background: #ffe27a26; }
       #menu-hint { margin: 0; font-size: 0.9em; color: #f2efe6bb; }
       #menu-languages { display: flex; margin-top: 0.3em; }
       #menu-languages button { padding: 0.3em 1.1em; }
@@ -175,6 +200,11 @@
       <div id="game-over" hidden>
         <h1 data-text="lightWentOut"></h1>
         <p id="game-over-score"></p>
+        <div id="name-entry" hidden>
+          <label for="name-input" data-text="nicknameLabel"></label>
+          <input id="name-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" />
+          <button id="name-save" type="button" data-text="saveName"></button>
+        </div>
         <p class="hint" id="game-over-again"></p>
       </div>
     </div>
@@ -236,7 +266,17 @@
           <h1 class="pause-only" data-text="paused"></h1>
         </div>
       </header>
-      <div id="menu-body">
+      <div id="menu-scores" class="scores-only">
+        <h2 data-text="scoreboard"></h2>
+        <p id="menu-scores-now" class="pause-only"></p>
+        <p id="menu-scores-empty" data-text="scoresEmpty"></p>
+        <table id="menu-scores-table">
+          <thead><tr><td></td><th scope="col" data-text="scoreName"></th><th scope="col" data-text="scoreNights"></th><th scope="col" data-text="scoreMoonlight"></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="note" data-text="scoresNote"></p>
+      </div>
+      <div id="menu-body" class="main-only">
         <section>
           <h2 data-text="howItWorks"></h2>
           <div class="phase day"><i></i><div><h3 data-text="dayTitle"></h3><p data-text="dayText"></p></div></div>
@@ -264,7 +304,10 @@
         </section>
       </div>
       <footer>
-        <button id="menu-start" type="button"></button>
+        <div class="menu-buttons">
+          <button id="menu-start" type="button"></button>
+          <button id="menu-show-scores" class="main-only" type="button" data-text="scoreboard"></button>
+        </div>
         <p id="menu-hint"></p>
         <div id="menu-languages" role="group" data-label="languageLabel"><button type="button" data-language="en" lang="en">English</button><button type="button" data-language="fi" lang="fi">Suomi</button></div>
       </footer>
@@ -3122,6 +3165,10 @@ class Game {
     kills = 0;
     /** Moonlight towards the next flower slot: it goes back to 0 when a slot is earned. */
     moonlight = 0;
+    /** All the moonlight collected this round, also what has turned into flower slots. */
+    moonlightTotal = 0;
+    /** Whether the testing cheat was used this round: such a round does not go on the scoreboard. */
+    cheated = false;
     flowerSlots = START_FLOWER_SLOTS;
     hearts = MAX_HEARTS;
     /** True once the last heart is lost: the round is over. */
@@ -3208,6 +3255,7 @@ class Game {
         const end = cycleStart + (day ? DAY_LENGTH : CYCLE_LENGTH);
         if (this.time >= end - SKIP_LEFT)
             return;
+        this.cheated = true;
         this.time = end - SKIP_LEFT;
         if (day) {
             const count = phaseAt(this.time).number;
@@ -3246,12 +3294,17 @@ class Game {
     get isDay() {
         return isDayAt(this.time);
     }
+    /** Nights survived this round: the sunrises seen since it began. */
+    get nightsSurvived() {
+        return phaseAt(this.time).number - 1;
+    }
     /** Moonlight needed for the next flower slot. */
     get nextSlotCost() {
         return slotCost(this.flowerSlots - START_FLOWER_SLOTS);
     }
     /** Adds moonlight; enough of it turns into a new flower slot and the counter starts again from 0. */
     addMoonlight(amount) {
+        this.moonlightTotal += amount;
         this.moonlight += amount;
         while (this.moonlight >= this.nextSlotCost) {
             this.moonlight -= this.nextSlotCost;
@@ -4201,6 +4254,13 @@ const TEXTS = {
             start: 'Start',
             continue: 'Continue',
             languageLabel: 'Language',
+            scoreboard: 'Scoreboard',
+            scoreName: 'Nickname',
+            scoreNights: 'Nights survived',
+            scoreMoonlight: 'Moonlight collected',
+            scoresEmpty: 'No games here yet. Play one, and it goes on the board.',
+            scoresNote: 'Your 10 best games, saved only in this browser. Games where the cheat key O was used do not count.',
+            back: 'Back',
             howItWorks: 'How the game works',
             dayTitle: 'Day',
             dayText: 'You are a little mage. Flowers grow in walled beds: solve a bed’s stone puzzle to open its gate, then walk over the flowers to pick them.',
@@ -4225,6 +4285,8 @@ const TEXTS = {
             keysPause: 'Esc or P',
             padMove: 'Stick or D‑pad',
             lightWentOut: 'The light went out',
+            nicknameLabel: 'You made the scoreboard! Nickname (optional)',
+            saveName: 'Save and play again',
             helpJump: 'jump (by day)',
             helpCheat: 'cheat: skip to the end of the day or night',
             helpPause: 'pause and instructions',
@@ -4252,7 +4314,9 @@ const TEXTS = {
             labelTray: 'Flowers in hand',
         },
         cannotDraw: 'The game cannot draw its 3D graphics in this browser.',
-        menuHint: (paused, pad) => `${paused ? 'or press Enter or Esc' : 'or press Enter'}${pad ? `. Controller: A ${paused ? 'continues' : 'starts'}, LB and RB change the language` : ''}`,
+        menuHint: (paused, pad) => `${paused ? 'or press Enter or Esc' : 'or press Enter'}${pad ? `. Controller: A ${paused ? 'continues' : 'starts'}, Y shows the scoreboard, LB and RB change the language` : ''}`,
+        scoresHint: (pad) => `or press Enter or Esc${pad ? '. Controller: B goes back' : ''}`,
+        scoreNow: (nights, moonlight) => `This game so far: ${nights} ${nights === 1 ? 'night' : 'nights'} survived, ${moonlight} Moonlight collected`,
         flowerSlots: (slots) => `Flower slots ${slots}`,
         moonlight: (have, needed) => `Moonlight ${have} / ${needed}`,
         phase: (day, number) => `${day ? 'Day' : 'Night'} ${number}`,
@@ -4263,6 +4327,7 @@ const TEXTS = {
         trayLabel: (count, kind, key) => `${count} ${kind} in hand (key ${key})`,
         flowerPointer: (on) => `flower pointer ${on ? 'on' : 'off'}`,
         playAgain: (pad) => `Press Enter or click${pad ? ' (or A on the controller)' : ''} to play again`,
+        saveAndPlayAgain: (pad) => `or press Enter${pad ? ' (or A on the controller)' : ''}`,
         jumpTuning: {
             title: 'Jump tuning      0 resets',
             names: { height: 'height', riseTime: 'rise time', fallBoost: 'fall speed-up', airSpeed: 'air speed' },
@@ -4292,6 +4357,13 @@ const TEXTS = {
             start: 'Aloita',
             continue: 'Jatka',
             languageLabel: 'Kieli',
+            scoreboard: 'Tulostaulu',
+            scoreName: 'Nimimerkki',
+            scoreNights: 'Selvittyjä öitä',
+            scoreMoonlight: 'Kerättyä kuunvaloa',
+            scoresEmpty: 'Täällä ei ole vielä pelejä. Pelaa yksi, niin se tulee taululle.',
+            scoresNote: 'Kymmenen parasta peliäsi, tallessa vain tässä selaimessa. Pelejä, joissa on käytetty huijausnäppäintä O, ei lasketa.',
+            back: 'Takaisin',
             howItWorks: 'Näin peli toimii',
             dayTitle: 'Päivä',
             dayText: 'Olet pieni velho. Kukat kasvavat muurien ympäröimissä kukkapenkeissä: ratkaise penkin kivipulma, niin portti aukeaa, ja poimi kukat kävelemällä niiden päälle.',
@@ -4316,6 +4388,8 @@ const TEXTS = {
             keysPause: 'Esc tai P',
             padMove: 'Sauva tai ristiohjain',
             lightWentOut: 'Valo sammui',
+            nicknameLabel: 'Pääsit tulostaululle! Nimimerkki (ei pakollinen)',
+            saveName: 'Tallenna ja pelaa uudelleen',
             helpJump: 'hyppy (päivällä)',
             helpCheat: 'huijaus: hyppää päivän tai yön loppuun',
             helpPause: 'tauko ja ohjeet',
@@ -4343,7 +4417,9 @@ const TEXTS = {
             labelTray: 'Kädessä olevat kukat',
         },
         cannotDraw: 'Peli ei pysty piirtämään 3D-grafiikkaa tässä selaimessa.',
-        menuHint: (paused, pad) => `${paused ? 'tai paina Enter tai Esc' : 'tai paina Enter'}${pad ? `. Peliohjain: A ${paused ? 'jatkaa' : 'aloittaa'}, LB ja RB vaihtavat kieltä` : ''}`,
+        menuHint: (paused, pad) => `${paused ? 'tai paina Enter tai Esc' : 'tai paina Enter'}${pad ? `. Peliohjain: A ${paused ? 'jatkaa' : 'aloittaa'}, Y näyttää tulostaulun, LB ja RB vaihtavat kieltä` : ''}`,
+        scoresHint: (pad) => `tai paina Enter tai Esc${pad ? '. Peliohjain: B palaa takaisin' : ''}`,
+        scoreNow: (nights, moonlight) => `Tämä peli tähän mennessä: selvittyjä öitä ${nights}, kerättyä kuunvaloa ${moonlight}`,
         flowerSlots: (slots) => `Kukkapaikkoja ${slots}`,
         moonlight: (have, needed) => `Kuunvaloa ${have} / ${needed}`,
         phase: (day, number) => `${day ? 'Päivä' : 'Yö'} ${number}`,
@@ -4355,6 +4431,7 @@ const TEXTS = {
         trayLabel: (count, kind, key) => `Kädessä, ${FINNISH_COLOURS[kind] ?? kind}: ${count} (näppäin ${key})`,
         flowerPointer: (on) => `kukkanuoli ${on ? 'päällä' : 'pois päältä'}`,
         playAgain: (pad) => `Uusi peli: paina Enter tai napsauta${pad ? ' (tai peliohjaimen A)' : ''}`,
+        saveAndPlayAgain: (pad) => `tai paina Enter${pad ? ' (tai peliohjaimen A)' : ''}`,
         jumpTuning: {
             title: 'Hypyn säätö      0 palauttaa',
             names: { height: 'korkeus', riseTime: 'nousuaika', fallBoost: 'putoaminen', airSpeed: 'ilmanopeus' },
@@ -4835,24 +4912,35 @@ return { Keyboard };
 modules["menu"] = (() => {
 // The menu that covers the game: the title screen, on which the game waits
 // until the player starts it, and the pause menu. Both tell how the game works
-// and how to play it, and change the language. The game stands still while it
-// is open (main.ts). Enter, Space or the button starts or continues; Esc or P
-// also continues a paused game. On a controller, A or Menu does, and LB and RB
-// change the language.
+// and how to play it, show the scoreboard in place of that when asked, and
+// change the language. The game stands still while it is open (main.ts).
+// Enter, Space or the button starts or continues; Esc or P also continues a
+// paused game. On a controller, A or Menu does, Y shows the scoreboard, and LB
+// and RB change the language. On the scoreboard the same button, Enter, Space
+// or Esc, or on a controller A, B, Y or Menu, goes back to the menu.
 const { flowerIcon } = modules["flower-icon"];
 const { FLOWER_KINDS } = modules["flowers"];
 const { BUTTON } = modules["gamepad"];
 const { language, LANGUAGES, setLanguage, text } = modules["text"];
 class Menu {
+    scores;
     root = document.querySelector('#menu');
     body = document.querySelector('#menu-body');
+    /** The main button: Start or Continue, and on the scoreboard Back. */
     start = document.querySelector('#menu-start');
+    scoresButton = document.querySelector('#menu-show-scores');
     hint = document.querySelector('#menu-hint');
+    scoresNow = document.querySelector('#menu-scores-now');
+    scoresEmpty = document.querySelector('#menu-scores-empty');
+    scoresTable = document.querySelector('#menu-scores-table');
     languages = Array.from(document.querySelectorAll('#menu-languages button'));
     mode = 'title';
+    scoresShown = false;
     padShown = false;
-    constructor() {
-        this.start?.addEventListener('click', () => this.close());
+    constructor(scores) {
+        this.scores = scores;
+        this.start?.addEventListener('click', () => this.mainButton());
+        this.scoresButton?.addEventListener('click', () => this.showScores(true));
         for (const button of this.languages) {
             button.addEventListener('click', () => this.changeLanguage(button.dataset.language));
         }
@@ -4873,11 +4961,16 @@ class Menu {
         if (e.repeat)
             return;
         if (e.code === 'Enter' || e.code === 'NumpadEnter' || e.code === 'Space') {
-            // On a language button reached with Tab, the key presses that button.
-            if (this.languages.some((button) => button === document.activeElement))
+            // On another button reached with Tab, the key presses that button.
+            const focused = document.activeElement;
+            if (focused === this.scoresButton || this.languages.some((button) => button === focused))
                 return;
             e.preventDefault();
-            this.close();
+            this.mainButton();
+        }
+        else if (this.scoresShown) {
+            if (e.code === 'Escape')
+                this.showScores(false);
         }
         else if (this.mode === 'pause' && (e.code === 'Escape' || e.code === 'KeyP'))
             this.close();
@@ -4889,15 +4982,31 @@ class Menu {
             this.render();
         }
         if (pad.pressed(BUTTON.A) || pad.pressed(BUTTON.START))
-            this.close();
+            this.mainButton();
+        else if (pad.pressed(BUTTON.Y))
+            this.showScores(!this.scoresShown);
+        else if (pad.pressed(BUTTON.B) && this.scoresShown)
+            this.showScores(false);
         else if (pad.pressed(BUTTON.LB) || pad.pressed(BUTTON.RB)) {
             const step = pad.pressed(BUTTON.RB) ? 1 : -1;
             this.changeLanguage(LANGUAGES[(LANGUAGES.indexOf(language()) + step + LANGUAGES.length) % LANGUAGES.length]);
         }
     }
+    mainButton() {
+        if (this.scoresShown)
+            this.showScores(false);
+        else
+            this.close();
+    }
     close() {
         this.mode = undefined;
         this.show();
+    }
+    showScores(shown) {
+        this.scoresShown = shown;
+        this.render();
+        // So that Enter goes back from the scoreboard, and then starts the game.
+        this.start?.focus();
     }
     changeLanguage(to) {
         setLanguage(to);
@@ -4914,23 +5023,232 @@ class Menu {
             return;
         }
         this.root.dataset.mode = this.mode;
+        this.render();
         if (this.body)
             this.body.scrollTop = 0;
-        this.render();
         this.start?.focus();
     }
     render() {
         const paused = this.mode === 'pause';
         const words = text();
+        if (this.root)
+            this.root.dataset.view = this.scoresShown ? 'scores' : 'main';
         if (this.start)
-            this.start.textContent = paused ? words.page.continue : words.page.start;
+            this.start.textContent = this.scoresShown ? words.page.back : paused ? words.page.continue : words.page.start;
         if (this.hint)
-            this.hint.textContent = words.menuHint(paused, this.padShown);
+            this.hint.textContent = this.scoresShown ? words.scoresHint(this.padShown) : words.menuHint(paused, this.padShown);
         for (const button of this.languages)
             button.setAttribute('aria-pressed', String(button.dataset.language === language()));
+        if (this.scoresShown)
+            this.renderScores();
+    }
+    renderScores() {
+        const best = this.scores.best();
+        const now = this.scores.now();
+        if (this.scoresNow)
+            this.scoresNow.textContent = text().scoreNow(now.nights, now.moonlight);
+        if (this.scoresEmpty)
+            this.scoresEmpty.hidden = best.length > 0;
+        if (!this.scoresTable)
+            return;
+        this.scoresTable.hidden = best.length === 0;
+        this.scoresTable.tBodies[0]?.replaceChildren(...best.map((score, i) => {
+            const row = document.createElement('tr');
+            const rank = document.createElement('th');
+            rank.scope = 'row';
+            rank.textContent = `${i + 1}.`;
+            row.append(rank);
+            row.insertCell().textContent = score.name ?? '–';
+            for (const value of [score.nights, score.moonlight])
+                row.insertCell().textContent = String(value);
+            return row;
+        }));
     }
 }
 return { Menu };
+})();
+
+modules["scores"] = (() => {
+// The scoreboard: the best rounds played in this browser, each with the
+// nights survived, the moonlight collected and the nickname given for it, if
+// any. With the last nickname used, it is the only thing the game saves, and
+// it stays on the player's own device: it goes in the browser's
+// local storage, which nothing sends anywhere. (A cookie would be sent to the
+// web server with every request, and browsers do not keep cookies for a page
+// opened from disk.) Where the browser does not allow saving, the scoreboard
+// lasts until the page is closed.
+/** The most characters a nickname may have. */
+const NAME_LENGTH = 16;
+/** The name the last nickname is saved under. */
+const NICKNAME_KEY = 'flower-moon.nickname';
+/** A nickname as it is kept: without extra spaces or characters that do not show, and not too long. */
+function tidyName(name) {
+    if (typeof name !== 'string')
+        return '';
+    const shown = name.replace(/\s+/g, ' ').replace(/\p{Cc}/gu, '').trim();
+    return shown.slice(0, NAME_LENGTH).replace(/[\uD800-\uDBFF]$/, '').trim();
+}
+/** A score as it is kept: with a name only if there is one. */
+function tidyScore({ nights, moonlight, name }) {
+    const tidy = tidyName(name);
+    return tidy ? { nights, moonlight, name: tidy } : { nights, moonlight };
+}
+/** How many rounds the scoreboard keeps. */
+const SCORES_KEPT = 10;
+/** The name the scores are saved under. */
+const SCORES_KEY = 'flower-moon.scores';
+/** The better round first: more nights, or as many nights and more moonlight. */
+function byRank(a, b) {
+    return b.nights - a.nights || b.moonlight - a.moonlight;
+}
+/** The scores in a saved text; anything in it that is not a score is left out. */
+function readScores(saved) {
+    let parsed;
+    try {
+        parsed = JSON.parse(saved ?? '[]');
+    }
+    catch {
+        return [];
+    }
+    if (!Array.isArray(parsed))
+        return [];
+    const isCount = (n) => Number.isSafeInteger(n) && n >= 0;
+    return parsed
+        .filter((s) => isCount(s?.nights) && isCount(s?.moonlight))
+        .map((s) => tidyScore(s))
+        .sort(byRank)
+        .slice(0, SCORES_KEPT);
+}
+class Scoreboard {
+    storage;
+    /** The scores when the browser does not allow saving. */
+    unsaved;
+    /** The round last recorded and its score then. */
+    last;
+    lastNickname;
+    /** `storage` is asked for each time: a browser that does not allow saving throws an error already there. */
+    constructor(storage = () => window.localStorage) {
+        this.storage = storage;
+    }
+    /** The best rounds, best first. Read afresh each time: the game may be open in another tab too. */
+    list() {
+        if (this.unsaved)
+            return [...this.unsaved];
+        try {
+            return readScores(this.storage().getItem(SCORES_KEY));
+        }
+        catch {
+            return [];
+        }
+    }
+    /** The last nickname used, also on an earlier visit; empty if none. */
+    get nickname() {
+        if (this.lastNickname !== undefined)
+            return this.lastNickname;
+        try {
+            return tidyName(this.storage().getItem(NICKNAME_KEY));
+        }
+        catch {
+            return '';
+        }
+    }
+    set nickname(name) {
+        this.lastNickname = tidyName(name);
+        try {
+            this.storage().setItem(NICKNAME_KEY, this.lastNickname);
+        }
+        catch {
+            // Not allowed to save: remembered until the page is closed.
+        }
+    }
+    /**
+     * Puts a round on the scoreboard, if it is among the best, and tells
+     * whether it is. A round recorded again (it got a nickname, or was left and
+     * then played on) replaces its earlier score. A round with nothing to show
+     * is left out.
+     */
+    record(round, played) {
+        const score = tidyScore(played);
+        if (score.nights === 0 && score.moonlight === 0)
+            return false;
+        const scores = this.list();
+        if (this.last?.round === round) {
+            const { nights, moonlight, name } = this.last.score;
+            const earlier = scores.findIndex((s) => s.nights === nights && s.moonlight === moonlight && s.name === name);
+            if (earlier >= 0)
+                scores.splice(earlier, 1);
+        }
+        this.last = { round, score };
+        const best = [...scores, score].sort(byRank).slice(0, SCORES_KEPT);
+        try {
+            this.storage().setItem(SCORES_KEY, JSON.stringify(best));
+            this.unsaved = undefined;
+        }
+        catch {
+            this.unsaved = best;
+        }
+        return best.includes(score);
+    }
+}
+return { NAME_LENGTH, NICKNAME_KEY, tidyName, SCORES_KEPT, SCORES_KEY, readScores, Scoreboard };
+})();
+
+modules["name-entry"] = (() => {
+// The nickname field at the end of a round that made it onto the scoreboard.
+// Filling it in is optional. While the player types, the keys are the field's
+// own (main.ts keeps them from the game); Enter or the button beside it saves
+// the name and starts a new round.
+const { NAME_LENGTH } = modules["scores"];
+class NameEntry {
+    root = document.querySelector('#name-entry');
+    input = document.querySelector('#name-input');
+    /** Keys pressed since the field opened. */
+    pressed = new Set();
+    shown = false;
+    /** `done` runs when the button is pressed. */
+    constructor(done) {
+        if (this.input)
+            this.input.maxLength = NAME_LENGTH;
+        this.input?.addEventListener('keydown', (e) => {
+            // A walking key still held down from the fight does not type.
+            if (!e.repeat)
+                this.pressed.add(e.code);
+            else if (!this.pressed.has(e.code))
+                e.preventDefault();
+        });
+        document.querySelector('#name-save')?.addEventListener('click', done);
+    }
+    /** Whether the field is on screen. */
+    get open() {
+        return this.shown;
+    }
+    /** Whether the keys go to the field. */
+    get typing() {
+        return this.shown && document.activeElement === this.input;
+    }
+    /** What is in the field now. */
+    get name() {
+        return this.input?.value ?? '';
+    }
+    /** Opens the field with a name already in it: the last one used. */
+    ask(name) {
+        if (!this.root || !this.input)
+            return;
+        this.shown = true;
+        this.pressed.clear();
+        this.root.hidden = false;
+        this.input.value = name;
+        this.input.focus();
+        this.input.setSelectionRange(name.length, name.length);
+    }
+    close() {
+        this.shown = false;
+        this.input?.blur();
+        if (this.root)
+            this.root.hidden = true;
+    }
+}
+return { NameEntry };
 })();
 
 modules["minimap"] = (() => {
@@ -7415,8 +7733,10 @@ modules["main"] = (() => {
 // By day Space jumps; the number keys tune the jump, whose numbers are shown
 // beside the view.
 // The menu (menu.ts) covers the game before it starts (the title screen) and
-// while it is paused with Esc or P; the game stands still behind it. All its
-// words are in text.ts, in English and Finnish.
+// while it is paused with Esc or P; the game stands still behind it. It also
+// shows the scoreboard (scores.ts), which a round goes on when it ends or is
+// left by closing the page. All the game's words are in text.ts, in English
+// and Finnish.
 const { BouquetScreen } = modules["bouquet-screen"];
 const { flowerIcon } = modules["flower-icon"];
 const { FLOWER_KINDS } = modules["flowers"];
@@ -7425,6 +7745,7 @@ const { BUTTON, Controller } = modules["gamepad"];
 const { Keyboard } = modules["input"];
 const { DEFAULT_JUMP, JUMP_SETTINGS, tuneJump, widestGap } = modules["jump"];
 const { Menu } = modules["menu"];
+const { NameEntry } = modules["name-entry"];
 const { Minimap } = modules["minimap"];
 const { ChamberZoom, groundBounds, makeCamera } = modules["camera"];
 const { transformClip } = modules["math"];
@@ -7433,6 +7754,7 @@ const { Renderer } = modules["renderer"];
 const { language, preferredLanguage, setLanguage, text } = modules["text"];
 const { siteCentre } = modules["world"];
 const { ORB_HEIGHT, SceneBuilder } = modules["scene"];
+const { Scoreboard } = modules["scores"];
 // The game view is a square, the same slice of the world whatever the
 // window's size or shape, so every player gets the same fight. The hearts,
 // meters, clock, minimap and help line sit outside it (index.html).
@@ -7498,8 +7820,29 @@ function start() {
     const help = new HelpLine();
     const jumpPanel = new JumpPanel();
     const bouquetScreen = new BouquetScreen();
+    const scoreboard = new Scoreboard();
+    const scoreNow = () => ({ nights: game.nightsSurvived, moonlight: game.moonlightTotal });
+    /** Puts the round on the scoreboard with the nickname in use; tells whether it made it there. */
+    const recordScore = () => !game.cheated && scoreboard.record(game, { ...scoreNow(), name: scoreboard.nickname });
+    /** Whether the round that ended made it onto the scoreboard, so a nickname is asked for. */
+    let onScoreboard = false;
+    const nameEntry = new NameEntry(() => restart());
+    /** The round is left while its nickname is asked for: what is in the field is saved. */
+    const saveName = () => {
+        if (!nameEntry.open)
+            return;
+        scoreboard.nickname = nameEntry.name;
+        recordScore();
+    };
+    // Closing or reloading the page also ends a round, if it was started.
+    window.addEventListener('pagehide', () => {
+        if (nameEntry.open)
+            saveName();
+        else if (menu.open !== 'title')
+            recordScore();
+    });
     // Open from the start: the game waits on the title screen until the player starts it.
-    const menu = new Menu();
+    const menu = new Menu({ best: () => scoreboard.list(), now: scoreNow });
     const pause = () => {
         // The bouquet screen stands still by itself, and after the light goes out there is nothing to pause.
         if (!game.over && !game.composing)
@@ -7599,6 +7942,9 @@ function start() {
     const restart = () => {
         if (!game.over || game.overTime < LIGHT_OUT_TIME)
             return;
+        saveName();
+        nameEntry.close();
+        onScoreboard = false;
         game = newGame();
         state.player = game.player;
         chamberZoom = new ChamberZoom(VIEW_ASPECT);
@@ -7607,6 +7953,12 @@ function start() {
         // While the menu is open the keys are its own: none of them reaches the game.
         if (menu.open) {
             menu.key(e);
+            return;
+        }
+        // While the nickname is typed the keys are its own; Enter saves it and starts a new round.
+        if (nameEntry.typing) {
+            if ((e.code === 'Enter' || e.code === 'NumpadEnter') && !e.isComposing && !e.repeat)
+                restart();
             return;
         }
         // The Space that starts a new round does not also jump.
@@ -7631,7 +7983,11 @@ function start() {
         if (e.code === 'KeyN')
             pointerOn = !pointerOn;
     });
-    window.addEventListener('pointerdown', restart);
+    window.addEventListener('pointerdown', () => {
+        // While a nickname is asked for, a click beside the field does not end that: the button does.
+        if (!nameEntry.open)
+            restart();
+    });
     let last = performance.now();
     /** Seconds the game has been running, for what sways and pulses by itself: it stops while the game is paused. */
     let sceneTime = 0;
@@ -7665,7 +8021,10 @@ function start() {
         // Behind the menu the game stands still, the camera too.
         if (!menu.open) {
             const keys = keyboard.direction();
+            const wasOver = game.over;
             game.update(dt, keys.x !== 0 || keys.z !== 0 ? keys : controller.direction());
+            if (game.over && !wasOver)
+                onScoreboard = recordScore();
             // The camera follows the orb's new position: it stays in the centre, or,
             // inside a bed, the camera glides in to frame the bed and out again.
             chamberZoom.update(dt, game.player, game.beds);
@@ -7720,11 +8079,14 @@ function start() {
             frozen: game.zombies.filter((z) => z.frozen !== undefined).length,
         };
         hud.show(game);
+        // With the message that the round is over, once.
+        if (onScoreboard && !nameEntry.open && game.over && game.overTime >= LIGHT_OUT_TIME)
+            nameEntry.ask(scoreboard.nickname);
         state.pointerOn = pointerOn;
         state.cameraZoom = chamberZoom.amount;
         state.pointer = pointer.show(game, pointerOn, viewProjection, onScreen, canvas);
         minimap.draw(game);
-        help.show(pointerOn, controller.connected);
+        help.show(pointerOn, controller.connected, nameEntry.open);
         jumpPanel.show(jumpTuning);
         requestAnimationFrame(frame);
     };
@@ -7817,15 +8179,15 @@ class HelpLine {
     pad = document.querySelector('#help-pad');
     again = document.querySelector('#game-over-again');
     shown = '';
-    show(pointerOn, padConnected) {
-        const key = `${pointerOn}|${padConnected}|${language()}`;
+    show(pointerOn, padConnected, askingName) {
+        const key = `${pointerOn}|${padConnected}|${askingName}|${language()}`;
         if (key === this.shown)
             return;
         this.shown = key;
         if (this.pad)
             this.pad.hidden = !padConnected;
         if (this.again)
-            this.again.textContent = text().playAgain(padConnected);
+            this.again.textContent = askingName ? text().saveAndPlayAgain(padConnected) : text().playAgain(padConnected);
         if (this.pointer)
             this.pointer.textContent = text().flowerPointer(pointerOn);
     }
