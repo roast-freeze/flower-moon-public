@@ -186,6 +186,113 @@
       #menu-languages button:last-child { border-radius: 0 0.5em 0.5em 0; margin-left: -2px; }
       #menu-languages button:hover { background: #ffffff1c; }
       #menu-languages button[aria-pressed="true"] { position: relative; border-color: #ffe27a; background: #ffe27a26; color: #fff4cf; }
+      /*
+       * Played with fingers, on a phone or tablet (touch.ts puts `touch` on
+       * <html>). Held upright: the hearts, meters and minimap in a low strip
+       * at the top, the view as wide as the screen, and the rest for the
+       * thumbs. Held sideways: the view as tall as the screen, a thumb on
+       * each side of it. The keys and the jump's tuning are not shown.
+       */
+      html:not(.touch) .touch-only, html.touch .keys-only, html.touch :is(#help, #jump-tuning), html:not(.touch) #touch { display: none !important; }
+      html.touch { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+      html.touch body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+      html.touch input { -webkit-user-select: text; user-select: text; }
+      html.touch #layout { --view: min(100vw, 100dvh - 17rem); grid-template: 'hud map' 7.6rem 'view view' var(--view) '. .' 1fr / minmax(0, 1fr) max-content; align-items: stretch; touch-action: none; }
+      html.touch #view { grid-area: view; }
+      html.touch #panel-hud { grid-area: hud; padding: 0.6rem 0.4rem 0.4rem 0.8rem; }
+      html.touch #panel-map { grid-area: map; padding: 0.6rem 0.8rem 0.4rem 0.4rem; }
+      html.touch #minimap { width: 6.4rem; height: 6.4rem; }
+      html.touch #hud { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 0.8rem; width: 100%; max-width: 20rem; font-size: 0.8rem; line-height: 1.25; letter-spacing: 0.02em; white-space: pre-wrap; }
+      html.touch #hud > * { grid-column: 1 / -1; }
+      html.touch #hearts { grid-column: 1; gap: 0.2rem; margin: 0; }
+      html.touch #hud-line { grid-column: 2; }
+      html.touch .heart { width: 1.3rem; height: 1.2rem; }
+      html.touch :is(#moonlight-label, #clock-label) { margin-top: 0.2rem; }
+      html.touch :is(#moonlight-meter, #clock-meter) { box-sizing: border-box; width: 100%; height: 0.55rem; margin-top: 0.1rem; }
+      html.touch #flowers { flex-wrap: wrap; gap: 0.1rem 0.35rem; margin-top: 0.25rem; }
+      html.touch .flower-count { gap: 0.15rem; }
+      html.touch .flower-icon { width: 1.15rem; height: 1.15rem; }
+      #touch { position: absolute; inset: 0; pointer-events: none; }
+      #touch[hidden], #touch button[hidden] { display: none; }
+      #layout:has(~ #menu[data-mode="pause"]:not([hidden])) #touch { visibility: hidden; }
+      #touch-stick { position: absolute; left: 5.2rem; top: calc(100% - 4.9rem); box-sizing: border-box; width: 7rem; height: 7rem; margin: -3.5rem 0 0 -3.5rem; border: 2px solid #ffffff40; border-radius: 50%; background: #ffffff0d; display: grid; place-items: center; opacity: 0.8; }
+      #touch-stick.held { border-color: #ffffff80; opacity: 1; }
+      #touch-knob { width: 3rem; height: 3rem; border-radius: 50%; background: #ffffff59; box-shadow: 0 0 8px #0008; }
+      #touch button { position: absolute; display: grid; place-items: center; box-sizing: border-box; padding: 0; border: 2px solid #ffffff60; border-radius: 50%; background: #0c0e22b0; color: #f2efe6; font: inherit; pointer-events: auto; touch-action: none; }
+      #touch #touch-jump { right: 1.1rem; bottom: 1.1rem; width: 5.4rem; height: 5.4rem; border-color: #ffe27a; font-size: 1.05rem; font-weight: 600; color: #fff4cf; }
+      #touch #touch-pause { right: 1.1rem; bottom: 6.9rem; width: 2.8rem; height: 2.8rem; }
+      #touch #touch-pointer { right: 4.7rem; bottom: 6.9rem; width: 2.8rem; height: 2.8rem; }
+      #touch button svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
+      #touch #touch-pointer[aria-pressed="true"] { border-color: #ffe27a; background: #ffe27a; color: #1d1838; }
+      /* The end of a round, over the whole screen: the phone's keyboard needs room too. */
+      html.touch #game-over { position: fixed; z-index: 1; gap: 0.6rem; padding: 1rem; background: #0c0e22b8; }
+      html.touch #game-over h1 { font-size: 2rem; }
+      html.touch #game-over p { font-size: 1.05rem; }
+      html.touch #name-entry { margin-top: 0; text-align: center; }
+      #play-again { padding: 0.6rem 2rem; border: 2px solid #ffe27a; border-radius: 0.5rem; background: #ffe27a; color: #1d1838; font: inherit; font-size: 1.15rem; font-weight: 600; pointer-events: auto; }
+      #name-entry:not([hidden]) ~ #play-again { display: none; }
+      /* The menu: its instructions scroll, its buttons stay in view. */
+      html.touch #menu { gap: 0.8em; padding: 0.9em 0.6em; font-size: 0.95rem; }
+      html.touch #menu-moon { width: 4.4em; height: 4.4em; }
+      html.touch #menu h1 { font-size: 2.3em; }
+      html.touch #menu header { gap: 0.8em; }
+      html.touch #menu header p { font-size: 1em; }
+      html.touch #menu-body { grid-template-columns: 100%; max-width: 40em; align-content: start; }
+      html.touch :is(#menu-body, #menu-scores) { flex: 1 1 0; touch-action: pan-y; overscroll-behavior: contain; }
+      /* The controls first, as not everything is in view at once, and text fading out at the bottom where there is more. */
+      html.touch #menu-body { gap: 0.7em; padding-bottom: 1.6em; -webkit-mask-image: linear-gradient(#000 calc(100% - 1.8em), #0000); mask-image: linear-gradient(#000 calc(100% - 1.8em), #0000); }
+      html.touch #menu-body section { display: contents; }
+      html.touch #menu-body :is(h2, .phase, ul) { margin: 0; }
+      html.touch #menu-body h2:not(:first-child) { margin-top: 0.5em; }
+      html.touch #menu-body :is(h2:has(+ table), table) { order: -1; }
+      html.touch #menu-body h2:has(+ table) { margin-top: 0; }
+      html.touch #menu-hint:empty { display: none; }
+      html.touch #menu #menu-scores { padding: 0; }
+      html.touch #menu #menu-scores :is(th, td) { padding: 0.35em 0.4em; overflow-wrap: anywhere; }
+      html.touch #menu #menu-cheat { padding: 0.5em 1.1em; border-radius: 0.5em; color: #f2efe6cc; }
+      html.touch #menu-languages button { padding: 0.5em 1.3em; }
+      /* The bouquet screen. */
+      html.touch #bouquet { box-sizing: border-box; padding: 0.7rem; gap: 0.4rem; }
+      html.touch :is(.bouquet-main, .bouquet-side) { display: contents; }
+      html.touch #bouquet h1 { font-size: 1.4rem; }
+      html.touch #bouquet-night { font-size: 0.9rem; text-align: center; }
+      html.touch #bouquet-grid { flex: 1 1 0; order: 1; width: 100%; min-height: 9rem; max-height: 32rem; aspect-ratio: auto; }
+      html.touch #bouquet-tray { order: 2; flex: none; flex-wrap: wrap; justify-content: center; gap: 0.25rem; min-height: 0; }
+      html.touch .tray-flower { gap: 0.2rem; padding: 0.25rem 0.4rem 0.25rem 0.25rem; font-size: 1rem; }
+      html.touch .tray-icon { width: 1.6rem; height: 1.6rem; }
+      html.touch #bouquet-count { order: 3; font-size: 1rem; }
+      html.touch .bouquet-side h2 { order: 4; margin: 0; font-size: 0.8rem; }
+      html.touch #bouquet-attacks { order: 5; flex: none; max-height: clamp(2.6rem, 100dvh - 34rem, 6rem); overflow-y: auto; touch-action: pan-y; gap: 0.3rem; font-size: 0.85rem; }
+      html.touch .bouquet-help { order: 6; padding: 0; font-size: 0.75rem; }
+      html.touch #bouquet-done { order: 7; flex: none; margin-top: 0; padding: 0.5rem 2.4rem; }
+      html.touch #bouquet-question { padding: 1.1rem 1.2rem; }
+      html.touch #bouquet-question-hint:empty { display: none; }
+      @media (max-height: 600px) { html.touch #bouquet-night { display: none; } }
+      @media (min-aspect-ratio: 1/1) {
+        html.touch #layout { --view: min(100dvh, 100vw - 18.5rem); grid-template: 'hud view map' 100% / 1fr var(--view) 1fr; align-items: center; }
+        html.touch :is(#panel-hud, #panel-map) { align-self: stretch; padding: 0.7rem 0.6rem; }
+        html.touch #minimap { width: min(8rem, 36dvh); height: min(8rem, 36dvh); }
+        /* Head and buttons on the left, what there is to read on the right. */
+        html.touch #menu { display: grid; grid-template: 'head body' auto 'foot body' auto / minmax(0, 20em) minmax(0, 34em); align-content: center; gap: 0.8em 1.6em; padding: 0.8em 1.2em; font-size: 0.9rem; }
+        html.touch #menu[hidden] { display: none; }
+        html.touch #menu header { grid-area: head; align-self: end; justify-content: center; }
+        html.touch #menu h1 { font-size: 2em; }
+        html.touch #menu footer { grid-area: foot; align-self: start; }
+        html.touch :is(#menu-body, #menu-scores) { grid-area: body; align-self: center; max-height: calc(100dvh - 1.6em); }
+        html.touch #bouquet { display: grid; grid-template-columns: auto minmax(0, 26rem); grid-template-rows: repeat(3, auto) minmax(0, 1fr) repeat(3, auto); justify-content: center; justify-items: center; gap: 0.3rem 1.2rem; }
+        html.touch #bouquet[hidden] { display: none; }
+        html.touch #bouquet > *, html.touch .bouquet-side > * { grid-column: 2; }
+        html.touch #bouquet h1 { grid-row: 1; font-size: 1.2rem; line-height: 1.1; }
+        html.touch .bouquet-side h2 { display: none; }
+        html.touch #bouquet-night { display: none; }
+        html.touch #bouquet-grid { grid-column: 1; grid-row: 1 / -1; align-self: center; width: min(52vw, (100dvh - 1.4rem) / 0.93); height: auto; min-height: 0; max-height: none; aspect-ratio: 1 / 0.93; }
+        html.touch #bouquet-tray { grid-row: 2; }
+        html.touch #bouquet-count { grid-row: 3; }
+        html.touch #bouquet-attacks { grid-row: 4; align-self: stretch; min-height: 0; max-height: none; }
+        html.touch .bouquet-help { grid-row: 5; line-height: 1.2; }
+        html.touch #bouquet-pad-help { grid-row: 6; }
+        html.touch #bouquet-done { grid-row: 7; padding-block: 0.35rem; }
+      }
       .error { position: fixed; inset: auto 1rem 1rem; padding: 1rem; background: #5a1d1d; border-radius: 0.5rem; }
     </style>
   </head>
@@ -202,10 +309,11 @@
         <p id="game-over-score"></p>
         <div id="name-entry" hidden>
           <label for="name-input" data-text="nicknameLabel"></label>
-          <input id="name-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" />
+          <input id="name-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" />
           <button id="name-save" type="button" data-text="saveName"></button>
         </div>
-        <p class="hint" id="game-over-again"></p>
+        <button id="play-again" class="touch-only" type="button" data-text="playAgain"></button>
+        <p class="hint keys-only" id="game-over-again"></p>
       </div>
     </div>
     <div id="panel-map" class="panel">
@@ -220,6 +328,12 @@
 <b>Menu</b>  <span data-text="helpPadPause"></span>
 <b>View</b>  <span data-text="helpPadCheat"></span></span></div>
     </div>
+    <div id="touch" hidden>
+      <div id="touch-stick"><div id="touch-knob"></div></div>
+      <button id="touch-pointer" type="button" data-label="controlPointer" aria-pressed="false"><svg viewBox="-13 -13 26 26" aria-hidden="true"><path d="M11 0 L-8 -9 L-3.5 0 L-8 9 Z" /></svg></button>
+      <button id="touch-pause" type="button" data-label="controlPause"><svg viewBox="-13 -13 26 26" aria-hidden="true"><path d="M-7 -8 H-2.5 V8 H-7 Z M2.5 -8 H7 V8 H2.5 Z" /></svg></button>
+      <button id="touch-jump" type="button" data-text="touchJumpKey"></button>
+    </div>
     </div>
     <div id="bouquet" hidden>
       <h1 data-text="sunset"></h1>
@@ -233,7 +347,8 @@
         </div>
       </div>
       <div id="bouquet-tray" data-label="labelTray"></div>
-      <p class="bouquet-help" data-text="bouquetHelp"></p>
+      <p class="bouquet-help keys-only" data-text="bouquetHelp"></p>
+      <p class="bouquet-help touch-only" data-text="bouquetTouchHelp"></p>
       <p class="bouquet-help" id="bouquet-pad-help" data-text="bouquetPadHelp" hidden></p>
       <button id="bouquet-done" type="button" data-text="done"></button>
       <dialog id="bouquet-question" aria-labelledby="bouquet-question-title" tabindex="-1">
@@ -293,12 +408,12 @@
           </ul>
           <h2 data-text="controlsTitle"></h2>
           <table>
-            <thead><tr><td></td><th scope="col" data-text="controlsKeyboard"></th><th scope="col" data-text="controlsPad"></th></tr></thead>
+            <thead class="keys-only"><tr><td></td><th scope="col" data-text="controlsKeyboard"></th><th scope="col" data-text="controlsPad"></th></tr></thead>
             <tbody>
-              <tr><th scope="row" data-text="controlMove"></th><td data-text="keysMove"></td><td data-text="padMove"></td></tr>
-              <tr><th scope="row" data-text="controlJump"></th><td data-text="keySpace"></td><td>A</td></tr>
-              <tr><th scope="row" data-text="controlPointer"></th><td>N</td><td>Y</td></tr>
-              <tr><th scope="row" data-text="controlPause"></th><td data-text="keysPause"></td><td>Menu</td></tr>
+              <tr><th scope="row" data-text="controlMove"></th><td class="keys-only" data-text="keysMove"></td><td class="keys-only" data-text="padMove"></td><td class="touch-only" data-text="touchMove"></td></tr>
+              <tr><th scope="row" data-text="controlJump"></th><td class="keys-only" data-text="keySpace"></td><td class="keys-only">A</td><td class="touch-only" data-text="touchJump"></td></tr>
+              <tr><th scope="row" data-text="controlPointer"></th><td class="keys-only">N</td><td class="keys-only">Y</td><td class="touch-only" data-text="touchPointer"></td></tr>
+              <tr><th scope="row" data-text="controlPause"></th><td class="keys-only" data-text="keysPause"></td><td class="keys-only">Menu</td><td class="touch-only" data-text="touchPause"></td></tr>
             </tbody>
           </table>
         </section>
@@ -307,6 +422,7 @@
         <div class="menu-buttons">
           <button id="menu-start" type="button"></button>
           <button id="menu-show-scores" class="main-only" type="button" data-text="scoreboard"></button>
+          <button id="menu-cheat" class="main-only pause-only touch-only" type="button" data-text="touchCheat"></button>
         </div>
         <p id="menu-hint"></p>
         <div id="menu-languages" role="group" data-label="languageLabel"><button type="button" data-language="en" lang="en">English</button><button type="button" data-language="fi" lang="fi">Suomi</button></div>
@@ -4245,6 +4361,8 @@ const FINNISH_COLOURS = {
     blue: 'sininen',
     purple: 'violetti',
 };
+/** The hint's sentences that are there, one after another. */
+const sentences = (...parts) => parts.filter(Boolean).join('. ');
 const S = '\u00a0s';
 const TEXTS = {
     en: {
@@ -4259,7 +4377,7 @@ const TEXTS = {
             scoreNights: 'Nights survived',
             scoreMoonlight: 'Moonlight collected',
             scoresEmpty: 'No games here yet. Play one, and it goes on the board.',
-            scoresNote: 'Your 10 best games, saved only in this browser. Games where the cheat key O was used do not count.',
+            scoresNote: 'Your 10 best games, saved only in this browser. Games where the cheat was used do not count.',
             back: 'Back',
             howItWorks: 'How the game works',
             dayTitle: 'Day',
@@ -4284,6 +4402,13 @@ const TEXTS = {
             keySpace: 'Space',
             keysPause: 'Esc or P',
             padMove: 'Stick or D‑pad',
+            touchMove: 'Put a thumb down anywhere and slide it the way you want to go',
+            touchJump: 'The Jump button',
+            touchJumpKey: 'Jump',
+            touchPointer: 'The arrow button',
+            touchPause: 'The pause button',
+            touchCheat: 'Cheat: skip ahead',
+            playAgain: 'Play again',
             lightWentOut: 'The light went out',
             nicknameLabel: 'You made the scoreboard! Nickname (optional)',
             saveName: 'Save and play again',
@@ -4299,6 +4424,7 @@ const TEXTS = {
             sunset: 'Sunset',
             tonightsAttacks: 'Tonight’s attacks',
             bouquetHelp: 'Pick a colour, then a glowing hex. The first flower goes in the middle; each next one must touch the bouquet. Click a flower in the bouquet to take it back.',
+            bouquetTouchHelp: 'Tap a colour, then a glowing hex. The first flower goes in the middle; each next one must touch the bouquet. Tap a flower in the bouquet to take it back.',
             bouquetPadHelp: 'Controller: the stick or D-pad moves the white hex, A places a flower there or takes it back, LB and RB change the colour, Menu is Done.',
             done: 'Done',
             startNightTitle: 'Start the night?',
@@ -4314,8 +4440,8 @@ const TEXTS = {
             labelTray: 'Flowers in hand',
         },
         cannotDraw: 'The game cannot draw its 3D graphics in this browser.',
-        menuHint: (paused, pad) => `${paused ? 'or press Enter or Esc' : 'or press Enter'}${pad ? `. Controller: A ${paused ? 'continues' : 'starts'}, Y shows the scoreboard, LB and RB change the language` : ''}`,
-        scoresHint: (pad) => `or press Enter or Esc${pad ? '. Controller: B goes back' : ''}`,
+        menuHint: (paused, pad, touch) => sentences(!touch && (paused ? 'or press Enter or Esc' : 'or press Enter'), pad && `Controller: A ${paused ? 'continues' : 'starts'}, Y shows the scoreboard, LB and RB change the language`),
+        scoresHint: (pad, touch) => sentences(!touch && 'or press Enter or Esc', pad && 'Controller: B goes back'),
         scoreNow: (nights, moonlight) => `This game so far: ${nights} ${nights === 1 ? 'night' : 'nights'} survived, ${moonlight} Moonlight collected`,
         flowerSlots: (slots) => `Flower slots ${slots}`,
         moonlight: (have, needed) => `Moonlight ${have} / ${needed}`,
@@ -4336,7 +4462,7 @@ const TEXTS = {
         },
         bouquetNight: (night) => `Night ${night} is coming. Compose tonight’s bouquet.`,
         bouquetCount: (placed, slots, full) => `Flowers ${placed} / ${slots}${full ? '  (full)' : ''}`,
-        questionHint: (pad) => `Enter starts, Esc goes back${pad ? '. Controller: A starts, B goes back' : ''}`,
+        questionHint: (pad, touch) => sentences(!touch && 'Enter starts, Esc goes back', pad && 'Controller: A starts, B goes back'),
         attacks: {
             orb: 'Green bolt: 1 a second (the orb’s own)',
             red: (n) => (n === 1 ? 'Red bolt: 1 a second, at another zombie' : `Red bolts: ${n} a second, each at a different zombie`),
@@ -4362,7 +4488,7 @@ const TEXTS = {
             scoreNights: 'Selvittyjä öitä',
             scoreMoonlight: 'Kerättyä kuunvaloa',
             scoresEmpty: 'Täällä ei ole vielä pelejä. Pelaa yksi, niin se tulee taululle.',
-            scoresNote: 'Kymmenen parasta peliäsi, tallessa vain tässä selaimessa. Pelejä, joissa on käytetty huijausnäppäintä O, ei lasketa.',
+            scoresNote: 'Kymmenen parasta peliäsi, tallessa vain tässä selaimessa. Pelejä, joissa on huijattu, ei lasketa.',
             back: 'Takaisin',
             howItWorks: 'Näin peli toimii',
             dayTitle: 'Päivä',
@@ -4387,6 +4513,13 @@ const TEXTS = {
             keySpace: 'Välilyönti',
             keysPause: 'Esc tai P',
             padMove: 'Sauva tai ristiohjain',
+            touchMove: 'Laske peukalo mihin vain ja liu’uta sitä siihen suuntaan, johon haluat mennä',
+            touchJump: 'Hyppää-painike',
+            touchJumpKey: 'Hyppää',
+            touchPointer: 'Nuolipainike',
+            touchPause: 'Taukopainike',
+            touchCheat: 'Huijaa: siirry eteenpäin',
+            playAgain: 'Pelaa uudelleen',
             lightWentOut: 'Valo sammui',
             nicknameLabel: 'Pääsit tulostaululle! Nimimerkki (ei pakollinen)',
             saveName: 'Tallenna ja pelaa uudelleen',
@@ -4402,6 +4535,7 @@ const TEXTS = {
             sunset: 'Auringonlasku',
             tonightsAttacks: 'Ensi yön hyökkäykset',
             bouquetHelp: 'Valitse väri ja sitten hehkuva kuusikulmio. Ensimmäinen kukka tulee keskelle, ja jokaisen seuraavan on kosketettava kimppua. Napsauta kimpussa olevaa kukkaa, niin saat sen takaisin.',
+            bouquetTouchHelp: 'Napauta väriä ja sitten hehkuvaa kuusikulmiota. Ensimmäinen kukka tulee keskelle, ja jokaisen seuraavan on kosketettava kimppua. Napauta kimpussa olevaa kukkaa, niin saat sen takaisin.',
             bouquetPadHelp: 'Peliohjain: sauva tai ristiohjain siirtää valkoista kuusikulmiota, A asettaa kukan tai ottaa sen takaisin, LB ja RB vaihtavat väriä, Menu on Valmis.',
             done: 'Valmis',
             startNightTitle: 'Aloitetaanko yö?',
@@ -4417,8 +4551,8 @@ const TEXTS = {
             labelTray: 'Kädessä olevat kukat',
         },
         cannotDraw: 'Peli ei pysty piirtämään 3D-grafiikkaa tässä selaimessa.',
-        menuHint: (paused, pad) => `${paused ? 'tai paina Enter tai Esc' : 'tai paina Enter'}${pad ? `. Peliohjain: A ${paused ? 'jatkaa' : 'aloittaa'}, Y näyttää tulostaulun, LB ja RB vaihtavat kieltä` : ''}`,
-        scoresHint: (pad) => `tai paina Enter tai Esc${pad ? '. Peliohjain: B palaa takaisin' : ''}`,
+        menuHint: (paused, pad, touch) => sentences(!touch && (paused ? 'tai paina Enter tai Esc' : 'tai paina Enter'), pad && `Peliohjain: A ${paused ? 'jatkaa' : 'aloittaa'}, Y näyttää tulostaulun, LB ja RB vaihtavat kieltä`),
+        scoresHint: (pad, touch) => sentences(!touch && 'tai paina Enter tai Esc', pad && 'Peliohjain: B palaa takaisin'),
         scoreNow: (nights, moonlight) => `Tämä peli tähän mennessä: selvittyjä öitä ${nights}, kerättyä kuunvaloa ${moonlight}`,
         flowerSlots: (slots) => `Kukkapaikkoja ${slots}`,
         moonlight: (have, needed) => `Kuunvaloa ${have} / ${needed}`,
@@ -4440,7 +4574,7 @@ const TEXTS = {
         },
         bouquetNight: (night) => `Yö ${night} lähestyy. Kokoa kimppu ensi yöksi.`,
         bouquetCount: (placed, slots, full) => `Kukkia ${placed} / ${slots}${full ? '  (täynnä)' : ''}`,
-        questionHint: (pad) => `Enter aloittaa, Esc palaa kimppuun${pad ? '. Peliohjain: A aloittaa, B palaa kimppuun' : ''}`,
+        questionHint: (pad, touch) => sentences(!touch && 'Enter aloittaa, Esc palaa kimppuun', pad && 'Peliohjain: A aloittaa, B palaa kimppuun'),
         attacks: {
             orb: 'Vihreä ammus: 1 sekunnissa (valopallon oma)',
             red: (n) => (n === 1 ? 'Punainen ammus: 1 sekunnissa, eri zombiin' : `Punaiset ammukset: ${n} sekunnissa, kukin eri zombiin`),
@@ -4495,6 +4629,168 @@ function fillPage() {
 return { LANGUAGES, TEXTS, language, text, preferredLanguage, setLanguage };
 })();
 
+modules["touch"] = (() => {
+// Playing with fingers, on a phone or tablet. A thumb put down anywhere but on
+// a button is a stick: it appears under the thumb and points the way to go.
+// Buttons beside it jump, turn the flower pointer on and off, and pause.
+// Whether fingers are in use decides the page's layout (the `touch` class on
+// <html>, index.html) and its words. It starts out as the device's main way
+// of pointing, and follows what is used after that, for a computer that has
+// both a touch screen and a mouse.
+const { STICK_DEAD_ZONE, stickDirection } = modules["gamepad"];
+/** How far the thumb must move from where it came down before the player walks, in CSS pixels. */
+const THUMB_DEAD_ZONE = 11;
+/** How far the thumb gets from the stick's middle before the middle comes along, so turning back is always a short move. */
+const THUMB_REACH = 44;
+const current = { touch: false };
+/** Whether the game is played with fingers. */
+function usingTouch() {
+    return current.touch;
+}
+function useTouch(touch) {
+    current.touch = touch;
+    document.documentElement.classList.toggle('touch', touch);
+}
+/** A stick under the thumb: where its middle is, and where the thumb is. */
+class ThumbStick {
+    middle = { x: 0, y: 0 };
+    thumb = { x: 0, y: 0 };
+    start(x, y) {
+        this.middle = { x, y };
+        this.thumb = { x, y };
+    }
+    move(x, y) {
+        this.thumb = { x, y };
+        const dx = x - this.middle.x;
+        const dy = y - this.middle.y;
+        const length = Math.hypot(dx, dy);
+        if (length > THUMB_REACH) {
+            const past = (length - THUMB_REACH) / length;
+            this.middle = { x: this.middle.x + dx * past, y: this.middle.y + dy * past };
+        }
+    }
+    get centre() {
+        return { ...this.middle };
+    }
+    /** The thumb's place, from the stick's middle. */
+    get offset() {
+        return { x: this.thumb.x - this.middle.x, y: this.thumb.y - this.middle.y };
+    }
+    /** The way to go: as with a controller's stick, always at full speed, and exactly straight when nearly so. */
+    direction() {
+        const scale = STICK_DEAD_ZONE / THUMB_DEAD_ZONE;
+        return stickDirection(this.offset.x * scale, this.offset.y * scale);
+    }
+}
+class TouchControls {
+    root = document.querySelector('#touch');
+    ring = document.querySelector('#touch-stick');
+    knob = document.querySelector('#touch-knob');
+    jumpButton = document.querySelector('#touch-jump');
+    pointerButton = document.querySelector('#touch-pointer');
+    stick = new ThumbStick();
+    /** The finger on the stick, if there is one. */
+    finger;
+    /** What the page shows now, so it is touched only when that changes. */
+    shown = '';
+    constructor(actions) {
+        useTouch(window.matchMedia('(pointer: coarse)').matches);
+        // A mouse moves before it clicks, so the page has changed by the time it does.
+        window.addEventListener('pointermove', (e) => {
+            if (e.pointerType === 'mouse' && usingTouch())
+                useTouch(false);
+        });
+        // Not already as the finger comes down: the button under it would move away.
+        window.addEventListener('click', (e) => {
+            if (e.pointerType === 'touch' && !usingTouch())
+                useTouch(true);
+        });
+        const layout = document.querySelector('#layout');
+        const within = (e, selector) => e.target instanceof Element && e.target.closest(selector) !== null;
+        layout?.addEventListener('pointerdown', (e) => {
+            if (e.pointerType === 'mouse' || within(e, 'button, input, label'))
+                return;
+            if (!usingTouch())
+                useTouch(true);
+            // One thumb steers. A first finger on the screen (`isPrimary`) always
+            // does, even if the browser never told that an earlier one was lifted.
+            if (this.finger !== undefined && !e.isPrimary)
+                return;
+            this.finger = e.pointerId;
+            this.stick.start(e.clientX, e.clientY);
+            this.place();
+        });
+        window.addEventListener('pointermove', (e) => {
+            if (e.pointerId !== this.finger)
+                return;
+            this.stick.move(e.clientX, e.clientY);
+            this.place();
+        });
+        for (const type of ['pointerup', 'pointercancel']) {
+            window.addEventListener(type, (e) => {
+                if (e.pointerId === this.finger)
+                    this.release();
+            });
+        }
+        window.addEventListener('blur', () => this.release());
+        // No zooming, text selecting or swiping back to the page before while
+        // playing, and no click after a button's press, which would land on the
+        // menu that the pause button has opened by then. The message at the end of
+        // a round has ordinary buttons.
+        layout?.addEventListener('touchstart', (e) => { if (!within(e, '#game-over'))
+            e.preventDefault(); }, { passive: false });
+        // The buttons act as the finger goes down, as keys do. They cannot wait
+        // for a click: browsers give none while another finger, steering, is down.
+        const onPress = (button, action) => {
+            button?.addEventListener('pointerdown', action);
+            // A press without a finger, from a keyboard or a screen reader.
+            button?.addEventListener('click', (e) => { if (e.detail === 0)
+                action(); });
+        };
+        onPress(this.jumpButton, () => actions.jump());
+        onPress(this.pointerButton, () => actions.togglePointer());
+        onPress(document.querySelector('#touch-pause'), () => actions.pause());
+    }
+    /** The way the thumb points, (0, 0) with no thumb on the screen. */
+    direction() {
+        return this.finger === undefined ? { x: 0, z: 0 } : this.stick.direction();
+    }
+    /** Lets go of the stick, as when the thumb is lifted. */
+    release() {
+        this.finger = undefined;
+        this.place();
+    }
+    /** Called every frame: `playing` while there is something to steer; jumping and the flower pointer are for the day. */
+    show(playing, day, pointerOn) {
+        const key = `${playing}|${day}|${pointerOn}`;
+        if (key === this.shown)
+            return;
+        this.shown = key;
+        if (this.root)
+            this.root.hidden = !playing;
+        if (this.jumpButton)
+            this.jumpButton.hidden = !day;
+        if (this.pointerButton) {
+            this.pointerButton.hidden = !day;
+            this.pointerButton.setAttribute('aria-pressed', String(pointerOn));
+        }
+    }
+    /** Draws the stick under the thumb, or back in its corner. */
+    place() {
+        if (!this.ring || !this.knob)
+            return;
+        const held = this.finger !== undefined;
+        const { x, y } = this.stick.centre;
+        const { x: dx, y: dy } = this.stick.offset;
+        this.ring.classList.toggle('held', held);
+        this.ring.style.left = held ? `${x.toFixed(1)}px` : '';
+        this.ring.style.top = held ? `${y.toFixed(1)}px` : '';
+        this.knob.style.transform = held ? `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)` : '';
+    }
+}
+return { THUMB_DEAD_ZONE, THUMB_REACH, usingTouch, ThumbStick, TouchControls };
+})();
+
 modules["bouquet-screen"] = (() => {
 // The bouquet screen: at sunset, with flowers in hand, it covers the game
 // (which stands still) and the player places flowers on a hex grid. Pick a
@@ -4513,6 +4809,7 @@ const { FLOWER_KINDS } = modules["flowers"];
 const { BUTTON } = modules["gamepad"];
 const { BLUE, FROST_INTERVAL, FROST_TIME, Game, HALO_INTERVAL, PETALS_PER_FLOWER, PINK, POLLEN_INTERVAL, POLLEN_LIFETIME, PURPLE, RED, SUNBURST_INTERVAL, WHITE, YELLOW, phaseAt } = modules["game"];
 const { text } = modules["text"];
+const { usingTouch } = modules["touch"];
 const NS = 'http://www.w3.org/2000/svg';
 /** The orb's own green bolt, as on screen. */
 const ORB_BOLT_CSS = [0.3, 1, 0.35];
@@ -4846,7 +5143,7 @@ class BouquetScreen {
             this.grid.replaceChildren(...cells);
         }
         if (this.questionHint)
-            this.questionHint.textContent = text().questionHint(this.padShown);
+            this.questionHint.textContent = text().questionHint(this.padShown, usingTouch());
         if (this.count) {
             this.count.textContent = text().bouquetCount(bouquet.placed.length, bouquet.slots, bouquet.full);
         }
@@ -4917,11 +5214,14 @@ modules["menu"] = (() => {
 // Enter, Space or the button starts or continues; Esc or P also continues a
 // paused game. On a controller, A or Menu does, Y shows the scoreboard, and LB
 // and RB change the language. On the scoreboard the same button, Enter, Space
-// or Esc, or on a controller A, B, Y or Menu, goes back to the menu.
+// or Esc, or on a controller A, B, Y or Menu, goes back to the menu. With
+// fingers there are only the buttons, and the pause menu has one for the
+// testing cheat, which has a key on a keyboard.
 const { flowerIcon } = modules["flower-icon"];
 const { FLOWER_KINDS } = modules["flowers"];
 const { BUTTON } = modules["gamepad"];
 const { language, LANGUAGES, setLanguage, text } = modules["text"];
+const { usingTouch } = modules["touch"];
 class Menu {
     scores;
     root = document.querySelector('#menu');
@@ -4929,6 +5229,7 @@ class Menu {
     /** The main button: Start or Continue, and on the scoreboard Back. */
     start = document.querySelector('#menu-start');
     scoresButton = document.querySelector('#menu-show-scores');
+    cheatButton = document.querySelector('#menu-cheat');
     hint = document.querySelector('#menu-hint');
     scoresNow = document.querySelector('#menu-scores-now');
     scoresEmpty = document.querySelector('#menu-scores-empty');
@@ -4937,10 +5238,16 @@ class Menu {
     mode = 'title';
     scoresShown = false;
     padShown = false;
-    constructor(scores) {
+    touchShown = false;
+    /** `cheat` skips to the end of the day or night. */
+    constructor(scores, cheat) {
         this.scores = scores;
         this.start?.addEventListener('click', () => this.mainButton());
         this.scoresButton?.addEventListener('click', () => this.showScores(true));
+        this.cheatButton?.addEventListener('click', () => {
+            this.close();
+            cheat();
+        });
         for (const button of this.languages) {
             button.addEventListener('click', () => this.changeLanguage(button.dataset.language));
         }
@@ -4963,7 +5270,7 @@ class Menu {
         if (e.code === 'Enter' || e.code === 'NumpadEnter' || e.code === 'Space') {
             // On another button reached with Tab, the key presses that button.
             const focused = document.activeElement;
-            if (focused === this.scoresButton || this.languages.some((button) => button === focused))
+            if (focused === this.scoresButton || focused === this.cheatButton || this.languages.some((button) => button === focused))
                 return;
             e.preventDefault();
             this.mainButton();
@@ -4975,9 +5282,9 @@ class Menu {
         else if (this.mode === 'pause' && (e.code === 'Escape' || e.code === 'KeyP'))
             this.close();
     }
-    /** Called every frame while the menu is open: the controller's buttons. */
+    /** Called every frame while the menu is open: the controller's buttons, and whether fingers are in use. */
     useController(pad) {
-        if (pad.connected !== this.padShown) {
+        if (pad.connected !== this.padShown || usingTouch() !== this.touchShown) {
             this.padShown = pad.connected;
             this.render();
         }
@@ -5006,13 +5313,18 @@ class Menu {
         this.scoresShown = shown;
         this.render();
         // So that Enter goes back from the scoreboard, and then starts the game.
-        this.start?.focus();
+        this.focusStart();
     }
     changeLanguage(to) {
         setLanguage(to);
         this.render();
         // So that Enter starts the game next, rather than pressing the language button again.
-        this.start?.focus();
+        this.focusStart();
+    }
+    /** Makes the main button the one Enter presses. With fingers there is no Enter, and its outline would only be in the way. */
+    focusStart() {
+        if (!usingTouch())
+            this.start?.focus();
     }
     show() {
         if (!this.root)
@@ -5026,17 +5338,19 @@ class Menu {
         this.render();
         if (this.body)
             this.body.scrollTop = 0;
-        this.start?.focus();
+        this.focusStart();
     }
     render() {
         const paused = this.mode === 'pause';
         const words = text();
+        const touch = usingTouch();
+        this.touchShown = touch;
         if (this.root)
             this.root.dataset.view = this.scoresShown ? 'scores' : 'main';
         if (this.start)
             this.start.textContent = this.scoresShown ? words.page.back : paused ? words.page.continue : words.page.start;
         if (this.hint)
-            this.hint.textContent = this.scoresShown ? words.scoresHint(this.padShown) : words.menuHint(paused, this.padShown);
+            this.hint.textContent = this.scoresShown ? words.scoresHint(this.padShown, touch) : words.menuHint(paused, this.padShown, touch);
         for (const button of this.languages)
             button.setAttribute('aria-pressed', String(button.dataset.language === language()));
         if (this.scoresShown)
@@ -5230,14 +5544,16 @@ class NameEntry {
     get name() {
         return this.input?.value ?? '';
     }
-    /** Opens the field with a name already in it: the last one used. */
-    ask(name) {
+    /** Opens the field with a name already in it (the last one used), ready to type if `typing`. */
+    ask(name, typing) {
         if (!this.root || !this.input)
             return;
         this.shown = true;
         this.pressed.clear();
         this.root.hidden = false;
         this.input.value = name;
+        if (!typing)
+            return;
         this.input.focus();
         this.input.setSelectionRange(name.length, name.length);
     }
@@ -7732,6 +8048,8 @@ modules["main"] = (() => {
 // Inside a bed the camera glides in to frame the bed close up (camera.ts).
 // By day Space jumps; the number keys tune the jump, whose numbers are shown
 // beside the view.
+// On a phone or tablet a thumb steers and buttons do the rest (touch.ts), and
+// the page is laid out for it.
 // The menu (menu.ts) covers the game before it starts (the title screen) and
 // while it is paused with Esc or P; the game stands still behind it. It also
 // shows the scoreboard (scores.ts), which a round goes on when it ends or is
@@ -7752,6 +8070,7 @@ const { transformClip } = modules["math"];
 const { seededRng } = modules["random"];
 const { Renderer } = modules["renderer"];
 const { language, preferredLanguage, setLanguage, text } = modules["text"];
+const { TouchControls, usingTouch } = modules["touch"];
 const { siteCentre } = modules["world"];
 const { ORB_HEIGHT, SceneBuilder } = modules["scene"];
 const { Scoreboard } = modules["scores"];
@@ -7774,6 +8093,12 @@ function start() {
         showError(`${text().cannotDraw} (${error instanceof Error ? error.message : String(error)})`);
         throw error;
     }
+    // A phone may take the graphics away while the game is in the background:
+    // once it gives them back, everything is handed to it anew.
+    canvas.addEventListener('webglcontextlost', (e) => e.preventDefault());
+    canvas.addEventListener('webglcontextrestored', () => {
+        renderer = new Renderer(canvas);
+    });
     const keyboard = new Keyboard(window);
     const controller = new Controller();
     const hud = new Hud();
@@ -7835,14 +8160,30 @@ function start() {
         recordScore();
     };
     // Closing or reloading the page also ends a round, if it was started.
-    window.addEventListener('pagehide', () => {
+    const leave = () => {
         if (nameEntry.open)
             saveName();
         else if (menu.open !== 'title')
             recordScore();
+    };
+    window.addEventListener('pagehide', leave);
+    // On a phone the game goes to the background for a call or another app, and
+    // may be closed there without a word: it waits paused, its score saved.
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden || !usingTouch())
+            return;
+        leave();
+        if (!menu.open)
+            pause();
+    });
+    // Before the menu, which shows other words when fingers are in use.
+    const touch = new TouchControls({
+        jump: () => game.jump(),
+        togglePointer: () => (pointerOn = !pointerOn),
+        pause: () => pause(),
     });
     // Open from the start: the game waits on the title screen until the player starts it.
-    const menu = new Menu({ best: () => scoreboard.list(), now: scoreNow });
+    const menu = new Menu({ best: () => scoreboard.list(), now: scoreNow }, () => game.skipToEnd());
     const pause = () => {
         // The bouquet screen stands still by itself, and after the light goes out there is nothing to pause.
         if (!game.over && !game.composing)
@@ -7938,7 +8279,8 @@ function start() {
         })),
     };
     window.flowerMoon = state;
-    // After the round ends, Enter, Space or a click starts a new one.
+    // After the round ends, Enter, Space or a click starts a new one; with
+    // fingers a button does, as a thumb still steering would start it by accident.
     const restart = () => {
         if (!game.over || game.overTime < LIGHT_OUT_TIME)
             return;
@@ -7957,7 +8299,8 @@ function start() {
         }
         // While the nickname is typed the keys are its own; Enter saves it and starts a new round.
         if (nameEntry.typing) {
-            if ((e.code === 'Enter' || e.code === 'NumpadEnter') && !e.isComposing && !e.repeat)
+            // A phone's keyboard tells the key only by its name.
+            if ((e.key === 'Enter' || e.code === 'Enter' || e.code === 'NumpadEnter') && !e.isComposing && !e.repeat)
                 restart();
             return;
         }
@@ -7983,9 +8326,10 @@ function start() {
         if (e.code === 'KeyN')
             pointerOn = !pointerOn;
     });
-    window.addEventListener('pointerdown', () => {
+    document.querySelector('#play-again')?.addEventListener('click', restart);
+    window.addEventListener('pointerdown', (e) => {
         // While a nickname is asked for, a click beside the field does not end that: the button does.
-        if (!nameEntry.open)
+        if (!nameEntry.open && e.pointerType === 'mouse')
             restart();
     });
     let last = performance.now();
@@ -8022,7 +8366,10 @@ function start() {
         if (!menu.open) {
             const keys = keyboard.direction();
             const wasOver = game.over;
-            game.update(dt, keys.x !== 0 || keys.z !== 0 ? keys : controller.direction());
+            const pad = controller.direction();
+            const thumb = touch.direction();
+            const move = [keys, thumb, pad].find((way) => way.x !== 0 || way.z !== 0) ?? { x: 0, z: 0 };
+            game.update(dt, move);
             if (game.over && !wasOver)
                 onScoreboard = recordScore();
             // The camera follows the orb's new position: it stays in the centre, or,
@@ -8080,14 +8427,16 @@ function start() {
         };
         hud.show(game);
         // With the message that the round is over, once.
+        // With fingers the player taps the field first: otherwise the phone's keyboard would cover the message.
         if (onScoreboard && !nameEntry.open && game.over && game.overTime >= LIGHT_OUT_TIME)
-            nameEntry.ask(scoreboard.nickname);
+            nameEntry.ask(scoreboard.nickname, !usingTouch());
         state.pointerOn = pointerOn;
         state.cameraZoom = chamberZoom.amount;
         state.pointer = pointer.show(game, pointerOn, viewProjection, onScreen, canvas);
         minimap.draw(game);
         help.show(pointerOn, controller.connected, nameEntry.open);
         jumpPanel.show(jumpTuning);
+        touch.show(!menu.open && !game.over && !game.composing, game.isDay, pointerOn);
         requestAnimationFrame(frame);
     };
     requestAnimationFrame(frame);
